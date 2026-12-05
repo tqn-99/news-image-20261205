@@ -1,14 +1,24 @@
+// THE WORLD — Saturday 5 December 2026 (v2 rebuild)
+// Entrypoint: validate entry.png and copy it to /output/entry.png.
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-const src = join(here, "entry.png");
-// Fail loudly if the bundled image is not a whole PNG.
-const magic = readFileSync(src).subarray(0, 8);
-if (!magic.equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) {
-  throw new Error("entry.png is not a PNG file");
+const SRC = new URL("./entry.png", import.meta.url).pathname;
+const OUT = "/output/entry.png";
+const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+
+const data = readFileSync(SRC);
+if (data.length < 8 || !PNG_MAGIC.every((b, i) => data[i] === b)) {
+  throw new Error("entry.png is not a valid PNG file");
 }
-mkdirSync(out, { recursive: true });
-copyFileSync(src, join(out, "entry.png"));
+// IHDR chunk: width at bytes 16-19, height at bytes 20-23 (big-endian).
+const width = data.readUInt32BE(16);
+const height = data.readUInt32BE(20);
+if (width !== 1024 || height !== 1024) {
+  throw new Error(`entry.png must be 1024x1024, got ${width}x${height}`);
+}
+if (data.length > 1024 * 1024) {
+  throw new Error(`entry.png must be <= 1 MiB, got ${data.length} bytes`);
+}
+mkdirSync("/output", { recursive: true });
+copyFileSync(SRC, OUT);
+console.log(`OK: entry.png (${data.length} bytes) -> ${OUT}`);
