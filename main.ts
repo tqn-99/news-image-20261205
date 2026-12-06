@@ -1,4 +1,4 @@
-// THE WORLD — Saturday 5 December 2026 (v2 rebuild)
+// THE WORLD — Saturday 5 December 2026 (v3 rebuild)
 // Entrypoint: validate entry.png and copy it to /output/entry.png.
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 

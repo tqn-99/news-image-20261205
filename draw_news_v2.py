@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Draw THE WORLD — Saturday 5 December 2026 (news-image v2 rebuild).
+"""Draw THE WORLD — Saturday 5 December 2026 (news-image v3 rebuild).
 
-Winner-template layout + 3 innovations: (1) Bitcoin data-viz chart inside the
+v3 edits on the v2 script: 38 stories (13 scenes + 25 briefs, up from 33),
+winner-template layout + innovations: (1) Bitcoin data-viz chart inside the
 dominant hero, (2) UTC timeline strip "THE DAY IN TIME", (3) footer
-"WHAT TO WATCH TOMORROW". Plus colour-coded region kickers + black masthead
-bar as a distinct visual identity. Written from scratch for the v2 rebuild.
+"VOICES & WHAT TO WATCH TOMORROW" with a sourced quote of the day,
+(4) colour-coded region dots on every brief. Plus colour-coded region
+kickers + black masthead bar as a distinct visual identity.
 Deterministic: no random, no network, no timestamps inside the image.
 """
 import os
@@ -94,7 +96,7 @@ REGION_COLOR = {
 
 SCENES = [
     dict(n=1, kicker="MARKETS", headline="BITCOIN CRASHES TO $41,700",
-         deck="Quantum scare wipes $3.79B in a day; Fear & Greed 3/100, lowest on record. Down 65% from its $126,080 peak.",
+         deck="Quantum scare wipes $3.79B in a day; Fear & Greed 3/100, lowest on record. Down 67% from its $126,080 peak.",
          source="CoinDesk • CryptoTimes", status="CONFIRMED", illus="chart"),
     dict(n=2, kicker="MIDDLE EAST", headline="F-16 DOWN IN HORMUZ",
          deck="Pilot rescued by drone boat; Pentagon suspects Iranian missile — cause unconfirmed.",
@@ -139,40 +141,45 @@ NUMBERS = [
     ("$3.79B", "LIQUIDATED 24H"),
     ("64", "KILLED IN PAPUA"),
     ("6 MO", "BOLTON SENTENCE"),
-    ("260", "HOUSE SEATS (D)"),
+    ("600K+", "RUSSIAN DEAD (MI6)"),
     ("5.5–3.5", "SINDAROV LEADS"),
 ]
 
 TIMELINE = [
     ("02:06", "Bitcoin $43,671, −17% in a day", "CoinGecko"),
     ("02:11", "Bitcoin breaks $42,000", "CoinDesk"),
+    ("03:59", "Tianwen-2 samples asteroid", "CNSA"),
     ("04:01", "Papua toll 64; Bolton jailed", "Globe TV"),
     ("06:29", "Lagarde to WEF; EU curbs exports", "8to5"),
-    ("07:15", "Strategy hits 52-week low $65.47", "Bitcoin Mag."),
     ("19:00", "Fort Hood firing squad due, 1pm CST", "AP"),
 ]
 
 BRIEFS = [
-    ("China tunnel fire kills 26", "Al Jazeera"),
-    ("King Charles and tech chiefs set AI safety principles", "SimpleLife"),
-    ("US sheds 6,000 jobs in Nov; jobless 4.0%", "BLS"),
-    ("Nasdaq falls 2.4%; Nvidia drops 7.8%", "CryptoTimes"),
-    ("Bitcoin ETFs see $715.6M outflows in a day", "Farside"),
-    ("Utah beats Texas Tech 34–33 for Big 12 title, 13–0", "JKN"),
-    ("Pretorius, 20, youngest with centuries in all formats — 124", "myKhel"),
-    ("Trump edges O'Sullivan 6–4 in UK snooker QF", "Guardian"),
-    ("Pallister completes freestyle hat-trick, 1500m in 15:09.27", "Guardian"),
-    ("EU to curb scrap-metal and critical-mineral exports", "Politico"),
-    ("Spain names 62 Moroccan spies in Ceuta", "Euronews"),
-    ("EU, NATO, Ukraine in peace talks with Witkoff, Kushner", "EC"),
-    ("Vance meets Qatar, UAE on Iran; Pezeshkian open to talks", "Inshorts"),
-    ("Judge lets Trump close Kennedy Center for 2 years", "Inshorts"),
-    ("World's largest wildlife crossing opens in California", "Inshorts"),
-    ("~40 European states move on Russia's shadow oil fleet", "WorldScope"),
-    ("Trump: Putin unlikely at Florida G20", "WorldScope"),
-    ("ICC hears testimony on ex-Philippines president's death squads", "CamVista"),
-    ("Handala hackers hit US jails, send bomb threats via tablets", "Globe TV"),
-    ("Tesla FSD launches in China as Level 2 driver aid", "SimpleLife"),
+    ("China tunnel fire kills 26", "Al Jazeera", "ASIA-PACIFIC"),
+    ("King Charles and tech chiefs set AI safety principles", "SimpleLife", "EUROPE"),
+    ("US sheds 6,000 jobs in Nov; jobless 4.0%", "BLS", "USA"),
+    ("Nasdaq falls 2.4%; Nvidia drops 7.8%", "CryptoTimes", "MARKETS"),
+    ("Bitcoin ETFs see $715.6M outflows in a day", "Farside", "MARKETS"),
+    ("Utah beats Texas Tech 34–33 for Big 12 title, 13–0", "JKN", "SPORT"),
+    ("Pretorius, 20, youngest with centuries in all formats — 124", "myKhel", "SPORT"),
+    ("Trump edges O'Sullivan 6–4 in UK snooker QF", "Guardian", "SPORT"),
+    ("Pallister completes freestyle hat-trick, 1500m in 15:09.27", "Guardian", "SPORT"),
+    ("EU to curb scrap-metal and critical-mineral exports", "Politico", "EUROPE"),
+    ("Spain names 62 Moroccan spies in Ceuta", "Euronews", "EUROPE"),
+    ("EU, NATO, Ukraine in peace talks with Witkoff, Kushner", "EC", "EUROPE"),
+    ("Vance meets Qatar, UAE on Iran; Pezeshkian open to talks", "Inshorts", "MIDDLE EAST"),
+    ("Judge lets Trump close Kennedy Center for 2 years", "Inshorts", "USA"),
+    ("World's largest wildlife crossing opens in California", "Inshorts", "USA"),
+    ("~40 European states move on Russia's shadow oil fleet", "WorldScope", "EUROPE"),
+    ("Trump: Putin unlikely at Florida G20", "WorldScope", "USA"),
+    ("ICC hears testimony on ex-Philippines president's death squads", "CamVista", "ASIA-PACIFIC"),
+    ("Handala hackers hit US jails, send bomb threats via tablets", "Globe TV", "USA"),
+    ("Tesla FSD launches in China as Level 2 driver aid", "SimpleLife", "ASIA-PACIFIC"),
+    ("Trump names Mike Waltz White House press secretary, from Jan 1", "AP • CONFIRMED", "USA"),
+    ("MI6 chief: 600,000+ Russian troops killed; 1.6M casualties in all", "AP • CONFIRMED", "EUROPE"),
+    ("Gambians vote for president, dropping marbles into drums", "AP • CONFIRMED", "AFRICA"),
+    ("Nvidia delays quarterly filing amid probe of Huang", "AP • REPORTED", "MARKETS"),
+    ("Tianwen-2 samples asteroid Kamo'oalewa at 03:59 UTC", "CNSA via SpaceNews • OFFICIAL", "ASIA-PACIFIC"),
 ]
 
 EXCLUDED = ["Buffett died — 1 Dec", "Mauritania boat — 1 Dec",
@@ -180,9 +187,9 @@ EXCLUDED = ["Buffett died — 1 Dec", "Mauritania boat — 1 Dec",
             "Epstein files bill — 2 Dec", "Nobel chair ousted — 4 Dec"]
 
 WATCH = [
+    '"At any moment things can go out of control" — Iran FM at Doha Forum (AP).',
     "Fort Hood — aftermath of the first US military execution since 1961.",
     "Bitcoin — does $40,000 hold? Traders watch the round number; Fed meets Dec 8–9.",
-    "Chess Game 10 — Gukesh must win to keep his title hopes alive.",
 ]
 
 
@@ -549,12 +556,12 @@ def build():
     dt = "SATURDAY 5 DECEMBER 2026"
     d.text((W - 12 - d.textlength(dt, font=F(15, True)), 20), dt,
            font=F(15, True), fill=PAPER)
-    d.rectangle([0, 54, W, 76], fill=GRAY)
-    tick = ("33 SOURCED STORIES  •  13 DRAWN SCENES  •  6 CONTINENTS  •  "
-            "BITCOIN CRASHES  •  F-16 DOWN  •  PAPUA RIOTS")
+    d.rectangle([0, 54, W, 74], fill=GRAY)
+    tick = ("38 SOURCED STORIES  •  13 DRAWN SCENES  •  6 CONTINENTS  •  "
+            "BITCOIN CRASHES  •  F-16 DOWN  •  PAPUA RIOTS  •  TIANWEN-2 SAMPLES ASTEROID")
     d.text((12, 60), tick, font=F(11, True), fill=DGRAY)
-    d.line([0, 76, W, 76], fill=INK, width=1)
-    y = 77
+    d.line([0, 74, W, 74], fill=INK, width=1)
+    y = 75
 
     # ---- IN NUMBERS strip
     d.text((12, y + 4), "IN NUMBERS", font=F(11, True), fill=RED)
@@ -568,7 +575,7 @@ def build():
         lw = d.textlength(lab, font=F(8, True))
         d.text((bx + (bw - 6 - lw) / 2, y + 28), lab, font=F(8, True),
                fill=DGRAY)
-    y += 46
+    y += 44
     d.line([0, y, W, y], fill=INK, width=1)
 
     # ---- dominant hero 1: Bitcoin + data-viz chart
@@ -580,18 +587,18 @@ def build():
     ty = draw_lines(d, tx, hy + 26, hl, F(27, True), INK, 31)
     dk = wrap(d, s["deck"], F(12), 600, 3)
     ty = draw_lines(d, tx, ty + 4, dk, F(12), DGRAY, 15)
-    source_line(d, tx, hy + 138, s["source"], s["status"], 600)
-    draw_chart(d, 648, hy + 6, W - 660, 148)
-    y = hy + 160
+    source_line(d, tx, hy + 130, s["source"], s["status"], 600)
+    draw_chart(d, 648, hy + 6, W - 660, 140)
+    y = hy + 152
     d.line([0, y, W, y], fill=INK, width=1)
 
     # ---- heroes 2-3: half width, illustration left
     hw = (W - 24 - 8) / 2
     for i, s in enumerate(SCENES[1:3]):
         hx = 12 + i * (hw + 8)
-        d.rectangle([hx, y + 1, hx + hw, y + 117], fill=PAPER, outline=LGRAY,
+        d.rectangle([hx, y + 1, hx + hw, y + 111], fill=PAPER, outline=LGRAY,
                     width=1)
-        ILLUS[s["illus"]](d, hx + 1, y + 2, 148, 114)
+        ILLUS[s["illus"]](d, hx + 1, y + 2, 148, 108)
         tx2 = hx + 158
         kicker_line(d, tx2, y + 8, s["n"], s["kicker"],
                     REGION_COLOR[s["kicker"]])
@@ -599,8 +606,8 @@ def build():
         ty2 = draw_lines(d, tx2, y + 23, hl, F(15, True), INK, 18)
         dk = wrap(d, s["deck"], F(11), hw - 168, 3)
         ty2 = draw_lines(d, tx2, ty2 + 3, dk, F(11), DGRAY, 14)
-        source_line(d, tx2, y + 102, s["source"], s["status"], hw - 168)
-    y += 118
+        source_line(d, tx2, y + 96, s["source"], s["status"], hw - 168)
+    y += 112
     d.line([0, y, W, y], fill=INK, width=1)
 
     # ---- small scenes 4-13: two rows of five
@@ -636,51 +643,52 @@ def build():
     y += 56
     d.line([0, y, W, y], fill=INK, width=1)
 
-    # ---- world map with pins, 84px
+    # ---- world map with pins, 78px
     d.text((12, y + 3), "THE DAY ON THE MAP — WHERE IT HAPPENED",
            font=F(11, True), fill=BLUE)
-    draw_map(d, 12, y + 16, W - 24, 66)
-    y += 84
+    draw_map(d, 12, y + 16, W - 24, 60)
+    y += 78
     d.line([0, y, W, y], fill=INK, width=1)
 
-    # ---- briefs: two columns x ten, 118px
+    # ---- briefs: two columns x thirteen, 148px
     d.text((12, y + 4), "ALSO ON SATURDAY 5 DECEMBER",
            font=F(11, True), fill=INK)
     by = y + 18
     cw = (W - 24 - 16) / 2
-    for i, (txt, src) in enumerate(BRIEFS):
-        col, row = divmod(i, 10)
+    for i, (txt, src, region) in enumerate(BRIEFS):
+        col, row = divmod(i, 13)
         bx = 12 + col * (cw + 16)
         ry = by + row * 10
-        d.text((bx, ry), "▪", font=F(9, True), fill=RED)
+        d.rectangle([bx, ry + 1, bx + 7, ry + 8],
+                    fill=REGION_COLOR[region])
         d.text((bx + 10, ry), txt, font=F(9), fill=INK)
         tw2 = d.textlength(txt, font=F(9))
         d.text((bx + 10 + tw2 + 4, ry), "— " + src, font=F(8), fill=MGRAY)
-    y += 118
+    y += 148
     d.line([0, y, W, y], fill=INK, width=1)
 
-    # ---- EXCLUDED strip, 30px
+    # ---- EXCLUDED strip, 28px
     d.text((12, y + 5), "EXCLUDED · NOT 5 DEC:", font=F(10, True), fill=RED)
     ex = "   ".join(EXCLUDED)
     d.text((12 + d.textlength("EXCLUDED · NOT 5 DEC:  ", font=F(10, True)),
             y + 5), ex, font=F(10), fill=DGRAY)
-    y += 30
+    y += 28
     d.line([0, y, W, y], fill=INK, width=1)
 
-    # ---- INNOVATION 3: WHAT TO WATCH TOMORROW, 48px
-    d.text((12, y + 3), "WHAT TO WATCH TOMORROW", font=F(11, True),
+    # ---- INNOVATION 3: VOICES & WHAT TO WATCH TOMORROW, 48px
+    d.text((12, y + 3), "VOICES & WHAT TO WATCH TOMORROW", font=F(11, True),
            fill=GREEN)
     for i, txt in enumerate(WATCH):
         d.text((12, y + 16 + i * 11), "%d. %s" % (i + 1, txt), font=F(10),
                fill=DGRAY)
     y += 48
 
-    # ---- legend + footer, 16px
+    # ---- legend + footer, 14px
     d.line([0, y, W, y], fill=INK, width=1)
     leg = ("STATUS:  CONFIRMED = 2+ outlets  •  REPORTED = 1 outlet  •  "
            "CLAIM = unverified  •  All stories occurred or broke on Sat 5 Dec 2026")
     d.text((12, y + 4), leg, font=F(9), fill=MGRAY)
-    y += 16
+    y += 14
 
     return img
 
